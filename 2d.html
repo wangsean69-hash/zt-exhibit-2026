@@ -45,6 +45,14 @@ box-shadow:inset 0 0 46px rgba(0,0,0,.10)}
 .label b{display:block;font-size:17px;letter-spacing:.07em;margin-bottom:7px}
 .label .meta{font-size:11px;letter-spacing:.13em;color:#8a8578;line-height:1.8}
 .label .meta i{font-style:normal;color:#b08d4f}
+.vo{display:inline-block;margin-top:10px;padding:6px 15px;border:1px solid #c9a86a;
+border-radius:999px;font-size:11px;letter-spacing:.2em;color:#8a6d3b;cursor:pointer;user-select:none}
+.vo.on{background:#c9a86a;color:#171310}
+.vid{border-color:#2e86c1;color:#2e86c1}
+#vbl{display:none;position:fixed;inset:0;background:rgba(4,4,6,.96);z-index:10;
+align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#vbl.on{display:flex}
+#vbl video{max-width:94vw;max-height:84vh;border-radius:10px}
 footer{text-align:center;margin-top:86px;font-size:11px;letter-spacing:.34em;color:#6d6355}
 #lb{display:none;position:fixed;inset:0;background:rgba(6,5,4,.95);z-index:9;cursor:zoom-out;
 align-items:center;justify-content:center;flex-direction:column;padding:26px;opacity:0;transition:opacity .28s}
@@ -57,11 +65,20 @@ box-shadow:0 0 90px rgba(0,0,0,.95);transform:scale(.93);transition:transform .2
 </style></head><body>
 <div id="lb" onclick="this.classList.remove('on')"><img id="lbi">
 <div class="cap" id="lbc"></div><div class="hint">点击任意处返回展厅</div></div>
+<div id="vbl" onclick="this.classList.remove('on');document.getElementById('vbi').pause()">
+<video id="vbi" controls playsinline onclick="event.stopPropagation()"></video>
+<div style="margin-top:14px;color:#9a8f7a;font-size:12px;letter-spacing:.2em">点击任意处关闭</div></div>
 <script>
 function show(el){var lb=document.getElementById('lb');
 document.getElementById('lbi').src=el.dataset.full;
 document.getElementById('lbc').textContent=el.dataset.title;
 lb.classList.add('on')}
+function playVid(ev,el){ev.stopPropagation();var v=document.getElementById('vbi');
+v.src=el.dataset.src;document.getElementById('vbl').classList.add('on');v.play()}
+function playVo(ev,el){ev.stopPropagation();var a=el.parentNode.querySelector('audio');
+if(!a)return;if(a.paused){document.querySelectorAll('audio.vo-a').forEach(function(x){
+x.pause();if(x!==a)x.parentNode&&x.parentNode.querySelector('.vo')&&x.parentNode.querySelector('.vo').classList.remove('on')});
+a.currentTime=0;a.play();el.classList.add('on')}else{a.pause();el.classList.remove('on')}}
 addEventListener('DOMContentLoaded',function(){
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
 if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
@@ -95,7 +112,7 @@ c.addEventListener('pointerleave',function(){c.style.transform=''})})});
 <div class='card'><div class='frame'><img src='thumbs/三一 25 吨 汽车吊.jpg.jpg' data-full='wall/三一 25 吨 汽车吊.jpg.jpg' data-title='三一 25 吨 汽车吊' onclick='show(this)'></div><div class='label'><span class='no'>No.19</span><b>三一 25 吨 汽车吊</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>三一 <i>|</i> 入库 2026-10-11</div></div></div>
 <div class='card'><div class='frame'><img src='thumbs/HOWO7 牵引车.jpg.jpg' data-full='wall/HOWO7 牵引车.jpg.jpg' data-title='HOWO7 牵引车' onclick='show(this)'></div><div class='label'><span class='no'>No.20</span><b>HOWO7 牵引车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>其他 <i>|</i> 入库 2026-11-14</div></div></div>
 <div class='card'><div class='frame'><img src='thumbs/解放车头配华菱搅拌罐车.jpg.jpg' data-full='wall/解放车头配华菱搅拌罐车.jpg.jpg' data-title='解放车头配华菱搅拌罐车' onclick='show(this)'></div><div class='label'><span class='no'>No.21</span><b>解放车头配华菱搅拌罐车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>解放 <i>|</i> 入库 2026-11-16</div></div></div>
-<div class='card'><div class='frame'><img src='thumbs/斯堪尼亚半挂中通快递车.jpg.jpg' data-full='wall/斯堪尼亚半挂中通快递车.jpg.jpg' data-title='斯堪尼亚半挂中通快递车' onclick='show(this)'></div><div class='label'><span class='no'>No.22</span><b>斯堪尼亚半挂中通快递车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>斯堪尼亚 <i>|</i> 入库 2026-11-20</div></div></div>
+<div class='card'><div class='frame'><img src='thumbs/斯堪尼亚半挂中通快递车.jpg.jpg' data-full='wall/斯堪尼亚半挂中通快递车.jpg.jpg' data-title='斯堪尼亚半挂中通快递车' onclick='show(this)'></div><div class='label'><span class='no'>No.22</span><b>斯堪尼亚半挂中通快递车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>斯堪尼亚 <i>|</i> 入库 2026-11-20</div><span class='vo' onclick="playVo(event,this)">🔊 语音讲解</span><audio class='vo-a' src='audio/斯堪尼亚半挂中通快递车.m4a' onended="this.parentNode.querySelector('.vo').classList.remove('on')"></audio> <span class='vo vid' onclick="playVid(event,this)" data-src='video/斯堪尼亚半挂中通快递车.mp4'>📺 看他说</span></div></div>
 <div class='card'><div class='frame'><img src='thumbs/老款上汽红岩搅拌车.jpg.jpg' data-full='wall/老款上汽红岩搅拌车.jpg.jpg' data-title='老款上汽红岩搅拌车' onclick='show(this)'></div><div class='label'><span class='no'>No.23</span><b>老款上汽红岩搅拌车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>其他 <i>|</i> 入库 2026-11-23</div></div></div>
 <div class='card'><div class='frame'><img src='thumbs/徐工电动牵引车头.jpg.jpg' data-full='wall/徐工电动牵引车头.jpg.jpg' data-title='徐工电动牵引车头' onclick='show(this)'></div><div class='label'><span class='no'>No.24</span><b>徐工电动牵引车头</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>其他 <i>|</i> 入库 2026-11-24</div></div></div>
 <div class='card'><div class='frame'><img src='thumbs/解放四米二救援拖车.jpg.jpg' data-full='wall/解放四米二救援拖车.jpg.jpg' data-title='解放四米二救援拖车' onclick='show(this)'></div><div class='label'><span class='no'>No.25</span><b>解放四米二救援拖车</b><div class='meta'>王梓桐 · 六岁 <i>|</i> 马克笔 · 纸本<br>解放 <i>|</i> 入库 2026-11-28</div></div></div>
